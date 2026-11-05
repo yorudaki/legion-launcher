@@ -1,17 +1,19 @@
 ﻿# ⚔️ Legion Launcher
 O projeto Legion Launcher tem o objetivo de agrupar todos os jogos instalados na máquina em uma só interface, oferecendo suporte às maiores lojas digitais de jogos como Steam, Epic Games, GOG, etc.
 
-## Checklist
-- [x] Suporte overlay Steam
-- [x] Persistência de Dados (JSON)
+A branch TUI é desenvolvida usando a biblioteca 'Spectre.Console'.
+
+## Checklist de Progresso
+- [ ] Suporte overlay Steam
+- [ ] Persistência de Dados (JSON)
 - [ ] Gerenciamento de Biblioteca
-- [x] Execução de Jogos
+- [ ] Execução de Jogos
 - [ ] Interface de Usuário
 - [ ] Overlay original do Legion Launcher
 
 ## Tecnologias utilizadas
 - C# (.NET)
-- ~~Winforms~~ Avalonia UI
+- ~~Winforms~~ Spectre.Console
 
 ## Aprendizado
 Esse projeto foi iniciado com o intuito de desenvolver habilidades em:
