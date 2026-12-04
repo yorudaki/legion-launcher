@@ -26,6 +26,9 @@ namespace Legion.Models
             Init();
             _directories.Add(new Dir(directory));
         }
+        /// <summary>
+        /// string directory must be the root Steam directory ".../Steam/"
+        /// </summary>
         public Library(string directory, bool isSteamDirectory){
             Init();
             _directories.Add(new Dir(directory, isSteamDirectory));
@@ -89,9 +92,9 @@ namespace Legion.Models
 
             _games.Add(game.Id, game);
 
-            response = JsonParser.WriteLibrary(list);
+//          response = JsonParser.WriteLibrary(list);
 
-            return response;
+            return true;
         }
 
         public bool RemoveGame(Game game) {

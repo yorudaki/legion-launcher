@@ -4,7 +4,7 @@ using Legion.Enums;
 namespace Legion.Models
 {
     public class Game {
-        public string Name;
+        public string Name {get; set;} = "";
         public string InstallDir;
         public int Id;
         private EGameSource _source;
@@ -21,5 +21,6 @@ namespace Legion.Models
 
         public EGameSource Source { get{return _source;} }
 
+        public override string ToString() => Name;
     }
 }

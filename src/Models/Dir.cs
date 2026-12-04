@@ -6,7 +6,7 @@ namespace Legion.Models
         public string Path;
         
         public Dir(string path, bool isSteam = false) {
-            Path = path;
+            Path = $"{path}/steamapps/";
             _isSteam = isSteam;
         }
     }
