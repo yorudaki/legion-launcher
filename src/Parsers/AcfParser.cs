@@ -127,7 +127,7 @@ namespace Legion.Parsers
 						if (IsService(line))
 							break;
 
-						info[0] = ExtractContent(line);
+						info[0] = line;
 					}
 
 					else if (line.StartsWith($"\"installdir\"")) {

@@ -72,9 +72,9 @@ namespace Legion.Models
         /// <returns>
         /// Returns <c>true</c> if any game is successfully saved in the library, else returns <c>false</c> if no games are saved due to failure in fetching.
         /// </returns>
-        public bool AddSteamGames() {
+        public bool AddSteamGames(string dir) {
             bool response = true;
-            List<Game> steamGames = Fetcher.GetSteamGames();
+            List<Game> steamGames = Fetcher.GetSteamGames(dir);
             
             foreach (Game game in steamGames)
                 _games.Add(game.Id, game);

@@ -9,16 +9,17 @@ using Legion.Parsers;
 namespace Legion.Services 
 {
     public static class Fetcher {
-        private static string[] FetchAcf() {
-            string[] files = Directory.GetFiles(LegionPath.Steamapps, "*.acf");
+        private static string[] FetchAcf(string dir = null) {
+            string[] files = dir == null ? Directory.GetFiles(LegionPath.Steamapps, "*.acf") 
+                                         : Directory.GetFiles($"{dir}/steamapps/", "*.acf");
 
             return files;
         }
 
-        public static List<Game> GetSteamGames() {
+        public static List<Game> GetSteamGames(string dir) {
             Game returnGame;
             var returnList = new List<Game>();
-            string[] acfArray = FetchAcf();
+            string[] acfArray = FetchAcf(dir);
 
             foreach (string file in acfArray) {
                 returnGame = AcfParser.GetGameFromAcf(file);

@@ -31,7 +31,7 @@ class Program {
     }
 
     #endregion
-    #region library control
+    #region library
 
     static bool AddNewGame(Library lib) {
         string name, path, choice;
@@ -58,8 +58,7 @@ class Program {
     
     static List<Game> FillGamesList(){
         string dir = "/mnt/sata/Steam/";
-        List<Game> gameList = new();
-        gameList.Add(new Game("Jogo1", "dir", 67, EGameSource.Exec));
+        List<Game> gameList = Fetcher.GetSteamGames(dir);
         return gameList;
     }
     
