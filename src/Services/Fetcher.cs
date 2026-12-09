@@ -11,7 +11,7 @@ namespace Legion.Services
     public static class Fetcher {
         private static string[] FetchAcf(string dir = null) {
             string[] files = dir == null ? Directory.GetFiles(LegionPath.Steamapps, "*.acf") 
-                                         : Directory.GetFiles($"{dir}/steamapps/", "*.acf");
+                                         : Directory.GetFiles(dir, "*.acf");
 
             return files;
         }
@@ -30,5 +30,7 @@ namespace Legion.Services
             
             return returnList;
         }
+    
+        
     }
 }

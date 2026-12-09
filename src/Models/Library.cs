@@ -9,13 +9,13 @@ using Legion.Enums;
 
 namespace Legion.Models
 {
-    class Library {
-        private SortedList<int, Game> _games;
+    public class Library {
+        private SortedList<string, Game> _games;
         private List<Dir> _directories;
 
         #region constructors
         private void Init() {
-            _games = new SortedList<int, Game>();
+            _games = new SortedList<string, Game>();
             _directories = new List<Dir>();
             _directories.Add(new Dir(LegionPath.Steamapps, true));
         }
@@ -60,7 +60,12 @@ namespace Legion.Models
         private void LoadLibrary() {
             var list = JsonParser.ReadLibrary();
             foreach (Game game in list)
-                _games.Add(game.Id, game);
+                _games.Add(game.Name, game);
+        }
+        
+        private bool IsDirContained(Dir dir)
+        {
+            return _directories.Contains(dir);
         }
         #endregion
 
@@ -72,17 +77,25 @@ namespace Legion.Models
         /// <returns>
         /// Returns <c>true</c> if any game is successfully saved in the library, else returns <c>false</c> if no games are saved due to failure in fetching.
         /// </returns>
-        public bool AddSteamGames(string dir) {
-            bool response = true;
-            List<Game> steamGames = Fetcher.GetSteamGames(dir);
+        public bool AddSteamGames() {
+            if (_directories.Count == 0)
+                throw new MissingFieldException("No directories found!");
             
-            foreach (Game game in steamGames)
-                _games.Add(game.Id, game);
+            int pastCount = _games.Count;
+
+            foreach (var d in _directories) 
+            {
+                List<Game> steamGames;
+                steamGames = Fetcher.GetSteamGames(d.Path);
+
+                foreach (Game game in steamGames) 
+                {
+                    if (!_games.ContainsKey(game.Name))
+                        _games.Add(game.Name, game);
+                }
+            }
             
-            if (_games.Count == 0)
-                response = false;
-            
-            return response;
+            return _games.Count != pastCount;
         }
 
         public bool AddGame(string name, string installDir, EGameSource source) {
@@ -90,7 +103,7 @@ namespace Legion.Models
             Game game = new Game(name, installDir, GenerateId(), source);
             var list = new List<Game>(_games.Values);
 
-            _games.Add(game.Id, game);
+            _games.Add(game.Name, game);
 
 //          response = JsonParser.WriteLibrary(list);
 
@@ -109,15 +122,14 @@ namespace Legion.Models
         }
 
         public List<Game> GetGames() {
-            var returnList = new List<Game>();
-            foreach (var value in _games)
-                returnList.Add(value.Value);
-            
-            return returnList;
+            return new List<Game>(_games.Values);
         }
         
         public void AddDirectory(string directory, bool isSteamDirectory = false) {
-            _directories.Add( new Dir(directory, isSteamDirectory) );
+            var dir = new Dir(directory, isSteamDirectory);
+
+            if (!IsDirContained(dir))
+                _directories.Add(dir);
         }
 
         public void RemoveDirectory(int index) {
