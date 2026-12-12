@@ -53,6 +53,11 @@ namespace Legion.Models
             
             return id;
         }
+        
+        private bool IsDirContained(Dir dir)
+        {
+            return _directories.Contains(dir);
+        }
 
         #endregion
 
@@ -63,10 +68,6 @@ namespace Legion.Models
                 _games.Add(game.Name, game);
         }
         
-        private bool IsDirContained(Dir dir)
-        {
-            return _directories.Contains(dir);
-        }
         #endregion
 
         #region public methods
@@ -83,15 +84,18 @@ namespace Legion.Models
             
             int pastCount = _games.Count;
 
-            foreach (var d in _directories) 
+            foreach (var d in _directories)
             {
                 List<Game> steamGames;
-                steamGames = Fetcher.GetSteamGames(d.Path);
-
-                foreach (Game game in steamGames) 
+                if (d.IsSteam()) 
                 {
-                    if (!_games.ContainsKey(game.Name))
-                        _games.Add(game.Name, game);
+                    steamGames = Fetcher.GetSteamGames(d);
+
+                    foreach (Game game in steamGames) 
+                    {
+                        if (!_games.ContainsKey(game.Name))
+                            _games.Add(game.Name, game);
+                    }
                 }
             }
             
@@ -135,6 +139,7 @@ namespace Legion.Models
         public void RemoveDirectory(int index) {
             _directories.RemoveAt(index);
         }
+        
         #endregion
     }
 }
