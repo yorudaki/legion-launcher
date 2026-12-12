@@ -60,9 +60,9 @@ namespace Legion.Views
             view.Width = Dim.Fill();
 
             Color textRegular = Color.BrightYellow;
-            Color textFocus = Color.White;
+            Color textFocus = Color.Black;
             Color bgRegular = Color.None;
-            Color bgFocus = Color.None;
+            Color bgFocus = Color.White;
 
             view.SetScheme(new Scheme
             {
