@@ -154,7 +154,7 @@ namespace Legion.Parsers
 			if (info[0] == null)
 				return null;
 
-			return new Game(info[0], info[1], int.Parse(info[2]), EGameSource.Steam);
+			return new Game(info[0], info[1], int.Parse(info[2]), ESource.Steam);
 		}
     }
 }

@@ -1,6 +1,6 @@
 namespace Legion.Enums
 {
-    public enum EGameSource {
+    public enum ESource {
         Exe,
         Steam,
         AppImage

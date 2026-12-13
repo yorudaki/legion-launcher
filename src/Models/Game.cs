@@ -7,9 +7,9 @@ namespace Legion.Models
         public string Name {get; set;} = "";
         public string InstallDir;
         public int Id;
-        private EGameSource _source;
+        private ESource _source;
 
-        public Game(string name, string installDir, int id, EGameSource source) {
+        public Game(string name, string installDir, int id, ESource source) {
             if (name == " " || name == null)
                 throw new ArgumentNullException("name is empty!");
 
@@ -19,7 +19,7 @@ namespace Legion.Models
             _source = source;
         }
 
-        public EGameSource Source { get{return _source;} }
+        public ESource Source { get{return _source;} }
 
         public override string ToString() => Name;
     }

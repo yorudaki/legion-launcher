@@ -102,7 +102,7 @@ namespace Legion.Models
             return _games.Count != pastCount;
         }
 
-        public bool AddGame(string name, string installDir, EGameSource source) {
+        public bool AddGame(string name, string installDir, ESource source) {
             bool response;
             Game game = new Game(name, installDir, GenerateId(), source);
             var list = new List<Game>(_games.Values);
