@@ -3,6 +3,7 @@ using Legion.Models;
 using Terminal.Gui.App;
 using Terminal.Gui.Views;
 using Terminal.Gui.Drawing;
+using Legion.Views.Modals;
 
 namespace Legion.Views 
 {
@@ -14,6 +15,8 @@ namespace Legion.Views
         public MainWindow(IApplication app) 
         {
             _app = app;
+            var manager = new ModalManager(_app, this);
+            
             InitLib();
 
             SetWindowProperties();
