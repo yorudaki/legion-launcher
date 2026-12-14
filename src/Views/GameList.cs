@@ -10,21 +10,28 @@ namespace Legion.Views
 {
     public class GameList : FrameView
     {
+        public event Action<Game?>? SelectionChanged;
+        public event Action<Game?>? GameAccepted;
+        private readonly ListView<Game> _list;
+
         /// <returns>
         /// Returns a FrameView containing a ListView
         /// </returns>
         public GameList(Library lib)
         {
-            var list = GetList(lib);
+            _list = GetList(lib);
 
-            SetFrameProperties();            
-            Add(list);
+            SetFrameProperties();
+            _list.ValueChanged += (_, _) => SelectionChanged?.Invoke(_list.Value);
+            _list.Accepted += (_, _) => GameAccepted?.Invoke(_list.Value);
+            
+            Add(_list);
         }
 
-        private ListView GetList(Library lib)
+        private ListView<Game> GetList(Library lib)
         {
             List<Game> objList = lib.GetGames();
-            ListView list = new();
+            ListView<Game> list = new();
             ObservableCollection<Game> observable = new (objList);
 
             SetListProperties(list);
@@ -32,6 +39,8 @@ namespace Legion.Views
 
             return list;
         }
+
+
         
         #region Properties
         private void SetFrameProperties()

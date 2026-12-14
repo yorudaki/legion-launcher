@@ -11,16 +11,18 @@ namespace Legion.Views
     {
         private IApplication _app;
         private Library _lib;
+        private ModalManager _manager;
+        private Game? _selectedGame;
 
         public MainWindow(IApplication app) 
         {
             _app = app;
-            var manager = new ModalManager(_app, this);
-            
+            _manager = new ModalManager(_app, this);
             InitLib();
 
-            SetWindowProperties();
-            Add(new GameList(_lib));
+            SetViewProperties();
+            SetGamesList();
+
         }
 
         private void InitLib()
@@ -30,9 +32,18 @@ namespace Legion.Views
             _lib.AddSteamGames();
         }
 
+        #region Games List
+        
+        private void UpdateGame(Game? game)
+        {
+            _selectedGame = game;
+        }
+
+        #endregion
+
         #region Properties
 
-        private void SetWindowProperties()
+        private void SetViewProperties()
         {
             Color accent = Color.None;
 
@@ -43,8 +54,17 @@ namespace Legion.Views
             {
                 Normal = new Terminal.Gui.Drawing.Attribute(accent, Color.None) // text/box, background
             });
+
         }
     
+        private void SetGamesList()
+        {
+            var gameList = new GameList(_lib);
+            gameList.SelectionChanged += UpdateGame;
+            gameList.GameAccepted += game => game?.Launch();
+            Add(gameList);
+        }
+        
         #endregion
     }
 }
