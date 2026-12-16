@@ -7,8 +7,8 @@ A branch TUI é desenvolvida usando a biblioteca 'Terminal.Gui'.
 - [ ] Suporte overlay Steam
 - [ ] Persistência de Dados (JSON)
 - [ ] Gerenciamento de Biblioteca
-- [ ] Execução de Jogos
-- [ ] Interface de Usuário
+- [x] Execução de Jogos
+- [x] Interface de Usuário
 - [ ] Overlay original do Legion Launcher
 
 ## Tecnologias utilizadas
